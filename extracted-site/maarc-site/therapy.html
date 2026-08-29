@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Therapy | MAARC — Mumbai Alternative Acupuncture Research Center</title>
+<meta name="theme-color" content="#0d0b08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='98' fill='%230d0b08'/%3E%3Ccircle cx='100' cy='100' r='84' fill='%23c9a24b'/%3E%3Cpath d='M100 16 A84 84 0 0 0 100 184 Z' fill='%230d0b08'/%3E%3Ccircle cx='100' cy='58' r='42' fill='%230d0b08'/%3E%3Ccircle cx='100' cy='142' r='42' fill='%23c9a24b'/%3E%3Ccircle cx='100' cy='58' r='14' fill='%23c9a24b'/%3E%3Ccircle cx='100' cy='142' r='14' fill='%230d0b08'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+<style>
+  .tp-page{background:var(--ink-0);padding-top:30px;min-height:70vh}
+  .tp-back{display:inline-flex;align-items:center;gap:10px;color:var(--gold-2);border:1px solid var(--line);padding:10px 18px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;transition:.3s;background:rgba(201,162,75,.06)}
+  .tp-back:hover{background:rgba(201,162,75,.16);transform:translateX(-4px)}
+  .tp-banner{position:relative;border:1px solid var(--line);overflow:hidden;min-height:300px;display:flex;align-items:flex-end;margin-top:22px;background:linear-gradient(135deg,rgba(201,162,75,.12),rgba(13,11,8,.4))}
+  .tp-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .tp-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,11,8,.96),rgba(13,11,8,.2))}
+  .tp-banner .cap{position:relative;z-index:2;padding:26px}
+  .tp-banner .zh{font-size:2rem;display:block;margin-bottom:4px}
+  .tp-banner h1{font-size:clamp(2rem,4.4vw,3rem);color:var(--ivory);margin:4px 0 2px;line-height:1.15;overflow-wrap:break-word}
+  .tp-body{display:grid;grid-template-columns:1fr 300px;gap:clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,44px);align-items:start}
+  @media (max-width:900px){.tp-body{grid-template-columns:1fr}}
+  .t-card{background:var(--ink-2);border:1px solid var(--line);padding:clamp(22px,3vw,32px);margin-bottom:22px}
+  .t-card h2{font-size:clamp(1.4rem,2.4vw,1.8rem);margin-bottom:14px;display:flex;align-items:center;gap:12px;line-height:1.35}
+  .t-card h2 .zh{font-size:1.5rem}
+  .t-card p{color:var(--muted);font-size:1rem;line-height:1.8}
+  .how-list,.helps-list{list-style:none}
+  .how-list li,.helps-list li{display:flex;gap:12px;align-items:flex-start;color:var(--ivory);font-size:.95rem;padding:10px 0;border-bottom:1px solid rgba(201,162,75,.12)}
+  .how-list li::before{content:"◆";color:var(--gold);font-size:.7rem;margin-top:5px}
+  .helps-list li::before{content:"✦";color:var(--gold);font-size:.8rem;margin-top:5px}
+  .expect-box{border:1px solid rgba(201,162,75,.35);background:linear-gradient(135deg,rgba(201,162,75,.12),rgba(13,11,8,.35));padding:22px 24px}
+  .expect-box b{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--gold-2);margin-bottom:10px}
+  .expect-box p{color:var(--ivory);font-size:.95rem;line-height:1.7;margin:0}
+  .tp-side{position:sticky;top:100px}
+  .tp-side .side-card{border:1px solid var(--line);background:var(--ink-2);padding:24px;margin-bottom:16px;text-align:center}
+  .tp-side .side-card b{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--ivory);margin-bottom:14px}
+  .tp-side .btn{width:100%;margin-bottom:10px}
+  .tp-side .side-note{font-size:.8rem;color:var(--muted);border:1px solid rgba(201,162,75,.25);background:rgba(201,162,75,.06);padding:14px 16px;line-height:1.6}
+  .tp-disclaimer{margin-top:26px;font-size:.78rem;color:var(--muted);font-style:italic;line-height:1.7}
+  .tp-other{margin-top:clamp(30px,4vw,46px)}
+  .tp-other h3{font-family:var(--serif);font-size:1.5rem;color:var(--ivory);margin-bottom:16px}
+  .tp-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .tp-chip{border:1px solid rgba(201,162,75,.35);padding:8px 16px;font-size:.82rem;color:var(--gold-2);transition:.3s;background:rgba(201,162,75,.06)}
+  .tp-chip:hover{background:rgba(201,162,75,.16);transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<div class="global-smoke" aria-hidden="true"><span class="puff p1"></span><span class="puff p2"></span><span class="puff p3"></span><span class="puff p4"></span><span class="puff p5"></span><span class="puff p6"></span></div>
+
+<!-- topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="tb-left">
+      <span class="tb-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Mon – Sat: 7:00 PM – 10:00 PM</span>
+      <span class="tb-item closed"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Sunday Closed</span>
+      <a class="tb-item" href="tel:+919224411644"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg> +91 92244 11644</a>
+      <a class="tb-item" href="mailto:maarcgafur@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg> maarcgafur@gmail.com</a>
+    </div>
+    <span class="tb-note">Rooted in Tradition · The Tao Way of Life</span>
+  </div>
+</div>
+
+<!-- header -->
+<header id="header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="MAARC home">
+      <img class="brand-mark" src="assets/images/logo.svg" alt="MAARC yin-yang logo" loading="lazy">
+      <span class="brand-name">MAARC<small>Acupuncture Research Center</small></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Primary">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="index.html#about">About Dr. Abdul Gafur</a>
+      <a class="nav-link" href="index.html#qiclock">Qi Clock</a>
+      <a class="nav-link active" href="index.html#offers">What We Offer</a>
+      <a class="nav-link" href="index.html#conditions">Conditions</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="index.html#contact">Contact</a>
+      <a class="btn btn-gold nav-cta" href="index.html#apptForm">Book Appointment</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="section tp-page">
+  <div class="container">
+    <a class="tp-back" href="index.html#offers">← Back to What We Offer</a>
+
+    <div class="tp-banner">
+      <img id="tpImg" src="" alt="">
+      <div class="cap">
+        <span class="zh" id="tpZh"></span>
+        <h1 id="tpName">—</h1>
+      </div>
+    </div>
+
+    <div class="tp-body">
+      <div>
+        <div class="t-card">
+          <h2><span class="zh">問</span> What is <span id="tpName2"></span>?</h2>
+          <p id="tpDesc"></p>
+        </div>
+
+        <div class="t-card">
+          <h2><span class="zh">法</span> How it works</h2>
+          <ul class="how-list" id="tpHow"></ul>
+        </div>
+
+        <div class="t-card">
+          <h2><span class="zh">益</span> What it helps with</h2>
+          <ul class="helps-list" id="tpHelps"></ul>
+        </div>
+
+        <div class="expect-box">
+          <b>What to expect</b>
+          <p id="tpExpect"></p>
+        </div>
+
+        <p class="tp-disclaimer">This information is for general awareness and does not replace a personal consultation or professional medical advice. Please visit MAARC for a proper diagnosis before starting any treatment.</p>
+      </div>
+
+      <aside class="tp-side">
+        <div class="side-card">
+          <b>Begin your treatment</b>
+          <a class="btn btn-gold" href="index.html#apptForm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book Appointment</a>
+          <a class="btn btn-wa" href="index.html#apptForm"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Book on WhatsApp</a>
+        </div>
+        <div class="side-note">Consultations Mon – Sat, 7:00 PM – 10:00 PM. Every treatment uses a single sterile needle. Results vary from person to person.</div>
+      </aside>
+    </div>
+
+    <div class="tp-other">
+      <h3>Explore other therapies</h3>
+      <div class="tp-chips" id="tpOthers"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="MAARC home"><img class="brand-mark" src="assets/images/logo.svg" alt="MAARC yin-yang logo" loading="lazy"><span class="brand-name">MAARC<small>Acupuncture Research Center</small></span></a>
+        <p>Mumbai Alternative Acupuncture Research Center — <span class="zh">道</span> Rooted in Tradition, the Tao Way of Life. Classical acupuncture &amp; homoeopathy under the care of Dr. Abdul Gafur, MD (Acu) &amp; Homoeopathic Practitioner.</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About Dr. Abdul Gafur</a></li>
+        <li><a href="index.html#offers">What We Offer</a></li>
+        <li><a href="index.html#conditions">Conditions We Treat</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#apptForm">Book an Appointment</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Reach Us</h4><address>
+        <a class="addr-link" href="https://maps.app.goo.gl/vQEskhCkC6g6Jaed6" target="_blank" rel="noopener">Ground Floor, Habib Manzil,<br>Plot No. A77/78, Behind SBI Bank,<br>Sector-20, Nerul West,<br>Navi Mumbai, Maharashtra – 400706</a><br>
+        <a href="tel:+919224411644">+91 92244 11644</a><br>
+        <a href="mailto:maarcgafur@gmail.com">maarcgafur@gmail.com</a>
+        <span class="hrs">Mon – Sat: 7:00 PM – 10:00 PM · Sunday Closed</span>
+      </address></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><div class="container">
+    <span>© <span id="year">2026</span> MAARC — Mumbai Alternative Acupuncture Research Center. All rights reserved.</span>
+    <span>The information on this website is for general awareness and does not replace professional medical advice.</span>
+  </div></div>
+</footer>
+
+<script src="assets/data/therapies.js"></script>
+<script>
+(function(){
+  "use strict";
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var id = new URLSearchParams(window.location.search).get('id') || '';
+  var t = (typeof THERAPIES !== 'undefined' && THERAPIES[id]) ? THERAPIES[id] : null;
+
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+  });
+
+  if(!t){
+    document.getElementById('tpName').textContent = 'Therapy not found';
+    return;
+  }
+
+  document.getElementById('tpImg').src = 'assets/images/' + t.img;
+  document.getElementById('tpZh').textContent = t.zh;
+  document.getElementById('tpName').textContent = t.name;
+  document.getElementById('tpName2').textContent = t.name;
+  document.getElementById('tpDesc').textContent = t.desc;
+  document.getElementById('tpExpect').textContent = t.expect;
+
+  var how = document.getElementById('tpHow');
+  how.innerHTML = '';
+  t.how.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; how.appendChild(li); });
+
+  var helps = document.getElementById('tpHelps');
+  helps.innerHTML = '';
+  t.helps.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; helps.appendChild(li); });
+
+  /* other therapies */
+  var chips = document.getElementById('tpOthers');
+  chips.innerHTML = '';
+  Object.keys(THERAPIES).forEach(function(k){
+    if(k === id) return;
+    var a = document.createElement('a');
+    a.className = 'tp-chip';
+    a.href = 'therapy.html?id=' + k;
+    a.textContent = THERAPIES[k].name;
+    chips.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>

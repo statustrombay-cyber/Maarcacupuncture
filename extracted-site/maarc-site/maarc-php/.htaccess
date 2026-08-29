@@ -1,0 +1,7 @@
+# MAARC PHP Backend — security
+Options -Indexes
+
+# never allow downloading the config/database-connection files
+<FilesMatch "^(config\.php|db\.php)$">
+  Require all denied
+</FilesMatch>
