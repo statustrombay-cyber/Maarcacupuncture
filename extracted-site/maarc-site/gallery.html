@@ -216,16 +216,6 @@
 
   var EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
 
-  /* ================= GOOGLE SHEETS GALLERY =================
-     Paste the SHEET ID from your shared sheet URL here, e.g.
-     URL: https://docs.google.com/spreadsheets/d/ABCDE123/edit...
-     ID:  ABCDE123
-     Leave '' to use gallery-data.js instead. */
-  var SHEET_ID = '1Ge7IkrsCCOd7Jbo1IRpWRpOYG7IUDpuOPnopcYhXjeE';
-
-  function sheetUrl(){
-    return 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json';
-  }
   function emptyTile(){
     return '<div class="g-empty">' + EMPTY_ICON +
       '<b>No pictures have been added yet</b>' +
@@ -401,56 +391,7 @@
     }, {passive:true});
   }
 
-  /* Parse Google Sheets gviz JSON -> {awards:[],treatments:[],teachings:[]} */
-  function parseSheet(resp){
-    var data = { awards: [], treatments: [], teachings: [] };
-    try{
-      var body = resp.replace(/^\/\*O_o\*\//, '').replace(/^[\s\S]*?google\.visualization\.Query\.setResponse\(/, '').replace(/\s*\);\s*$/, '');
-      var json = JSON.parse(body);
-      var cols = json.table.cols;
-      var rows = json.table.rows || [];
-      var idxSec = 0, idxCap = 1, idxUrl = 2;
-      for(var c = 0; c < cols.length; c++){
-        var lbl = String(cols[c].label || '').toLowerCase().trim();
-        if(lbl.indexOf('section') !== -1) idxSec = c;
-        else if(lbl.indexOf('caption') !== -1 || lbl.indexOf('title') !== -1 || lbl.indexOf('name') !== -1) idxCap = c;
-        else if(lbl.indexOf('photo') !== -1 || lbl.indexOf('url') !== -1 || lbl.indexOf('link') !== -1) idxUrl = c;
-      }
-      rows.forEach(function(row){
-        var cells = row.c || [];
-        function cell(i){ return (cells[i] && cells[i].v != null) ? String(cells[i].v) : ''; }
-        var sec = (cell(idxSec) || '').trim().toLowerCase();
-        var cap = (cell(idxCap) || '').trim();
-        var url = (cell(idxUrl) || '').trim();
-        if(!url || url === 'Photo URL') return;
-        if(sec.indexOf('award') !== -1) data.awards.push({ src: url, cap: cap });
-        else if(sec.indexOf('treat') !== -1) data.treatments.push({ src: url, cap: cap });
-        else if(sec.indexOf('teach') !== -1 || sec.indexOf('camp') !== -1) data.teachings.push({ src: url, cap: cap });
-      });
-      return data;
-    }catch(e){
-      return null;
-    }
-  }
-
-  function loadSheet(){
-    if(!SHEET_ID) return Promise.resolve(null);
-    return fetch(sheetUrl(), {redirect: 'follow'})
-      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.text(); })
-      .then(function(t){
-        var d = parseSheet(t);
-        if(!d) throw new Error('parse');
-        return d;
-      })
-      .catch(function(){ return null; });
-  }
-
-  /* ================== MAARC BACKEND (optional) ==================
-     After deploying the Control Room dashboard (see HOW-TO-SETUP-BACKEND.md),
-     paste its /exec URL below — example:
-        var MAARC_BACKEND = './maarc-php/api.php';
-     Photos uploaded from the dashboard then appear here grouped by category.
-     Leave '' (empty) to keep the existing Google-Sheet / local gallery. */
+  /* Backend connection - configured via maarc-backend.js */
   if (typeof window.MAARC_BACKEND === 'undefined') { window.MAARC_BACKEND = ''; }
 
   function beCall(action, payload, timeout){
@@ -485,20 +426,6 @@
         sun.style.display = 'none';
       }
     });
-  }
-
-  function renderFromSheet(sheetData){
-    if(sheetData){
-      renderGrid('grid-awards', 'count-awards', sheetData.awards);
-      renderGrid('grid-treatments', 'count-treatments', sheetData.treatments);
-      renderGrid('grid-teachings', 'count-teachings', sheetData.teachings);
-    } else {
-      /* fallback to the local gallery-data.js */
-      var data = (typeof GALLERY_DATA !== 'undefined' && GALLERY_DATA) ? GALLERY_DATA : {};
-      renderGrid('grid-awards', 'count-awards', data.awards);
-      renderGrid('grid-treatments', 'count-treatments', data.treatments);
-      renderGrid('grid-teachings', 'count-teachings', data.teachings);
-    }
   }
 
   function renderBackendGallery(j){
@@ -544,13 +471,11 @@
           var note = document.createElement('div');
           note.id = 'g-empty-note';
           note.style.cssText = 'text-align:center;color:#a99c81;padding:40px 10px;border:1px dashed rgba(201,162,75,.3);border-radius:14px;margin-top:18px;';
-          note.innerHTML = 'No photos have been added yet. Photos appear here automatically when added from the MAARC admin.';
+          note.innerHTML = 'No photos have been added yet.';
           wrap.appendChild(note);
         }
       });
-      return;
     }
-    loadSheet().then(renderFromSheet);
   }
 
   loadAll();

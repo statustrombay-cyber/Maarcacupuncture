@@ -177,7 +177,6 @@
     <input type="password" id="loginPw" placeholder="Enter dashboard password" autocomplete="current-password">
     <div class="err" id="loginErr"></div>
     <button class="btn-gold" id="loginBtn" style="width:100%; padding:13px;">Log In</button>
-    <p style="margin-top:16px;">Default username <b class="gold">admin</b> · password <b class="gold">maarc2026</b> — change both anytime in <b>Settings</b>.</p>
   </div>
 </div>
 

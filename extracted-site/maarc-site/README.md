@@ -48,7 +48,7 @@ https://your-site/maarc-php/install.php
 ```
 You'll see **"✔ INSTALLED SUCCESSFULLY"** and your admin login:
 - Username: **`admin`**
-- Password: **`maarc2026`**
+- Password: Check your `config.php` file (default password is defined there)
 
 **Step 4.** Open the admin dashboard:
 ```
@@ -103,8 +103,8 @@ You should see: `{"ok":true,"message":"MAARC backend is running","engine":"sqlit
 ## Troubleshooting
 | Problem | Fix |
 |---|---|
-| api.php says "Not installed" | Open `install.php` once (Step 3) |
-| Wrong password | Default `admin` / `maarc2026`. Reset: in PHPMyAdmin (or delete `data/maarc.db` for SQLite) then run `install.php` again |
+| api.php says "Not installed" | The database auto-initializes on first request. If you see this error, check file permissions or run `install.php` manually |
+| Wrong password | Default username is `admin`. Password is in `config.php`. Reset: in PHPMyAdmin (or delete `data/maarc.db` for SQLite) then run `install.php` again |
 | MySQL "connection failed" | Check `config.php` details; make sure the DB user has ALL PRIVILEGES |
 | Site still shows old hours | Hard-refresh; check the ping test; make sure `maarc-backend.js` has the right `api.php` URL |
 | Uploads not showing on site | Photos are at `your-site/maarc-php/uploads/...` — the site fetches their full URL from the API |
@@ -147,7 +147,7 @@ You should see: `{"ok":true,"message":"MAARC backend is running","engine":"sqlit
 
 ## ✅ NEW in this version (re-upload to get them)
 
-1. **Login screen now says `admin` / `maarc2026`** (your PHP admin user). If your screen still
+1. **Login screen now shows the admin username** (default: `admin`). Password is set in `config.php`. If your screen still
    says "doctor", you're running an old file — replace `admin.php` with the one in this zip
    (keep your `data` folder — that's your database).
 2. **Patient Email field** — when adding/editing a patient you can enter both
@@ -350,7 +350,7 @@ maarc-site/
 
 **How to deploy:** upload the whole `maarc-site` folder into your web root (htdocs/public_html).
 Then open `https://your-site/maarc-site/maarc-php/install.php` once → login at
-`.../maarc-php/admin.php` (admin / maarc2026). The website auto-connects to the backend.
+`.../maarc-php/admin.php` with the credentials from your `config.php`. The website auto-connects to the backend.
 
 > If you already have the site files at the web root and just want to update the backend,
 > you can still just replace the `maarc-php` folder as before.

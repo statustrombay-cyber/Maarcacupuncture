@@ -1,10 +1,14 @@
 <?php
 /* ============================================================
-   MAARC PHP BACKEND — ONE-CLICK INSTALLER
+   MAARC PHP BACKEND — DATABASE INSTALLER
    ------------------------------------------------------------
-   Visit this page once (https://your-host/maarc/install.php).
-   It creates all database tables (MySQL or SQLite), adds the
-   default admin login and default clinic settings.
+   NOTE: The database now auto-initializes on first API request.
+   You only need to run this manually if you want to re-initialize
+   or reset your database.
+   
+   Visit this page (https://your-host/maarc/install.php) to manually
+   create all database tables (MySQL or SQLite), add the default
+   admin login and default clinic settings.
    ============================================================ */
 require_once __DIR__ . '/db.php';
 
@@ -96,7 +100,7 @@ $c = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
 if ((int)$c === 0) {
     $st = $pdo->prepare("INSERT INTO users (username, password_hash, created_at) VALUES (?,?,?)");
     $st->execute([DEFAULT_ADMIN, password_hash(DEFAULT_PASSWORD, PASSWORD_DEFAULT), now_ts()]);
-    $log[] = "Created default admin: <b>" . DEFAULT_ADMIN . "</b> / <b>" . DEFAULT_PASSWORD . "</b>";
+    $log[] = "Default admin user created with username: <b>" . DEFAULT_ADMIN . "</b>. Password is set in config.php - change it immediately after first login.";
 } else {
     $log[] = "Admin user already exists (kept as-is).";
 }

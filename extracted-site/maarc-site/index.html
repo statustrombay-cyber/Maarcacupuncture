@@ -1069,7 +1069,7 @@ html{overflow-x:hidden}body{overflow-x:hidden}
     counters.forEach(function(c){ c.textContent = (c.getAttribute('data-count') || '') + (c.getAttribute('data-suffix') || ''); });
   }
 
-  /* Open / Closed live badge — from the MAARC Control Room when connected,
+  /* Open / Closed live badge — from backend when connected,
      otherwise the built-in hours (Mon–Sat 7:00 PM – 10:00 PM, visitor local time) */
   var BE_SETTINGS = null;
   function setOpenStatus(){
@@ -1088,11 +1088,7 @@ html{overflow-x:hidden}body{overflow-x:hidden}
   setOpenStatus();
   setInterval(setOpenStatus, 60000);
 
-  /* ================== MAARC BACKEND (optional) ==================
-     After deploying the Control Room dashboard (see HOW-TO-SETUP-BACKEND.md),
-     paste its /exec URL below — example:
-        var MAARC_BACKEND = './maarc-php/api.php';
-     Leave '' (empty) to keep this site 100% standalone. */
+  /* Backend connection - configured via maarc-backend.js */
   if (typeof window.MAARC_BACKEND === 'undefined') { window.MAARC_BACKEND = ''; }
 
   function beCall(action, payload, timeout){
@@ -1111,7 +1107,7 @@ html{overflow-x:hidden}body{overflow-x:hidden}
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  /* Live hours & Open/Closed from the Control Room (fall back to built-in) */
+  /* Live hours & Open/Closed from backend (fall back to built-in) */
   function applyBackendSettings(j){
     if(!j || !j.ok) return;
     BE_SETTINGS = j;
@@ -1485,44 +1481,14 @@ html{overflow-x:hidden}body{overflow-x:hidden}
     if(sc){ sc.scrollIntoView({behavior:'smooth', block:'center'}); }
   }
 
-  /* Google Sheets data collection (silent — patient never sees it).
-     To receive bookings in a spreadsheet instead of email, paste your
-     Google Form IDs here (see HOW-TO-GO-LIVE.md). Leave GF_ID empty to
-     fall back to email delivery. */
-  var GF_ID = '1FAIpQLScuaCPtQjG6BeLdXFBRxR4o70T-CI9cYAZ9v9O9TOXh438eXA';
-  var GF_ENTRIES = { name: '462733365', phone: '220331482', email: '2019820217', age: '1763556243', sex: '450120093', concern: '871778159', homeVisit: '1168807955', address: '914008134' };
-
-  function submitToSheet(d){
-    if(!GF_ID) return Promise.resolve(false);
-    var body = new URLSearchParams();
-    body.append('entry.' + GF_ENTRIES.name, d.name);
-    body.append('entry.' + GF_ENTRIES.phone, d.phone);
-    body.append('entry.' + GF_ENTRIES.email, d.email || 'Not provided');
-    body.append('entry.' + GF_ENTRIES.age, d.age);
-    body.append('entry.' + GF_ENTRIES.sex, d.sex);
-    body.append('entry.' + GF_ENTRIES.concern, d.concern);
-    if(GF_ENTRIES.homeVisit && d.homeVisit){ body.append('entry.' + GF_ENTRIES.homeVisit, 'I need a Home visit'); }
-    if(GF_ENTRIES.address && d.address){ body.append('entry.' + GF_ENTRIES.address, d.address); }
-
-    return fetch('https://docs.google.com/forms/d/e/' + GF_ID + '/formResponse', {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString()
-    }).then(function(){ return true; }).catch(function(){ return false; });
-  }
-
-  /* Book Appointment (primary): silent save + thank-you only.
-     When the Control Room is connected, bookings are recorded there first
-     (most reliable), falling back to Google Form + email. */
+  /* Book Appointment: save to backend database */
   function submitAppointment(d){
     if(MAARC_BACKEND){
       return beCall('submitAppointment', d, 8000).then(function(r){
-        if(r && r.ok) return true;
-        return submitToSheet(d);
+        return r && r.ok;
       });
     }
-    return submitToSheet(d);
+    return Promise.resolve(false);
   }
 
   var form = document.getElementById('apptForm');

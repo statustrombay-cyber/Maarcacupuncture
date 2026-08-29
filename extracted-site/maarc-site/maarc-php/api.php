@@ -21,24 +21,131 @@ header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
-if (!db_installed()) {
-    json_out(['ok' => false, 'error' => 'Not installed — open install.php once first.']);
-}
-
-/* auto-migrate older databases: add columns that newer versions need.
-   This is idempotent — safe to run on every request. */
-function ensure_schema() {
-    $pdo = db();
-    $adds = [
-        'patients' => ['email' => 'TEXT', 'home_visit' => 'TEXT'],
-    ];
-    foreach ($adds as $table => $cols) {
-        foreach ($cols as $col => $type) {
-            try { $pdo->exec("ALTER TABLE $table ADD COLUMN $col $type"); } catch (Exception $e) { /* exists */ }
+/* auto-initialize database if not installed */
+function ensure_db() {
+    if (db_installed()) {
+        /* auto-migrate older databases: add columns that newer versions need.
+           This is idempotent — safe to run on every request. */
+        $pdo = db();
+        $adds = [
+            'patients' => ['email' => 'TEXT', 'home_visit' => 'TEXT'],
+        ];
+        foreach ($adds as $table => $cols) {
+            foreach ($cols as $col => $type) {
+                try { $pdo->exec("ALTER TABLE $table ADD COLUMN $col $type"); } catch (Exception $e) { /* exists */ }
+            }
         }
+        return;
+    }
+    
+    /* Database not installed - auto-create tables and seed data */
+    $pdo = db();
+    $engine = $GLOBALS['DB']['engine'];
+    $auto  = ($engine === 'mysql') ? 'INTEGER PRIMARY KEY AUTO_INCREMENT' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+    
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS users (
+            id $auto,
+            username TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            created_at TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS patients (
+            id TEXT PRIMARY KEY,
+            name TEXT, phone TEXT, age TEXT, sex TEXT,
+            concern TEXT, address TEXT,
+            start_date TEXT, status TEXT DEFAULT 'New',
+            total_sessions INTEGER DEFAULT 0,
+            visits_per_week INTEGER DEFAULT 0,
+            visits_done INTEGER DEFAULT 0,
+            visits_log TEXT DEFAULT '',
+            fee REAL DEFAULT 0,
+            discount_pct REAL DEFAULT 0,
+            notes TEXT DEFAULT '',
+            created_at TEXT, updated_at TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS payments (
+            id TEXT PRIMARY KEY,
+            patient_id TEXT,
+            pay_date TEXT,
+            amount REAL DEFAULT 0,
+            method TEXT DEFAULT 'Cash',
+            note TEXT DEFAULT '',
+            created_at TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS appointments (
+            id $auto,
+            appt_ts TEXT,
+            source TEXT DEFAULT 'Website',
+            name TEXT, phone TEXT, email TEXT, age TEXT, sex TEXT,
+            concern TEXT, home_visit TEXT, address TEXT,
+            status TEXT DEFAULT 'New',
+            note TEXT DEFAULT '',
+            updated_at TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS testimonials (
+            id $auto,
+            name TEXT, text TEXT, rating INTEGER DEFAULT 5,
+            condition TEXT, created_at TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS gallery (
+            id $auto,
+            category TEXT, url TEXT, caption TEXT, created_at TEXT
+        )");
+        
+        $pdo->exec("CREATE TABLE IF NOT EXISTS visits (
+            id $auto,
+            visit_date TEXT UNIQUE,
+            count INTEGER DEFAULT 0
+        )");
+        
+        /* Seed admin user */
+        $st = $pdo->prepare("INSERT INTO users (username, password_hash, created_at) VALUES (?,?,?)");
+        $st->execute([DEFAULT_ADMIN, password_hash(DEFAULT_PASSWORD, PASSWORD_DEFAULT), now_ts()]);
+        
+        /* Seed default settings */
+        $defaults = [
+            'clinic_name' => 'MAARC — Mumbai Alternative Acupuncture Research Center',
+            'tagline'     => 'Rooted in Tradition · The Tao Way of Life',
+            'phone'       => '+91 92244 11644',
+            'whatsapp'    => '919224411644',
+            'email'       => 'maarcgafur@gmail.com',
+            'address'     => 'Ground Floor, Habib Manzil, Plot No. A77/78, Behind SBI Bank, Sector-20, Nerul West, Navi Mumbai, Maharashtra-400706',
+            'maps_url'    => 'https://maps.app.goo.gl/vQEskhCkC6g6Jaed6',
+            'currency'    => '₹',
+            'timings'     => json_encode([
+                'mon' => ['closed'=>false,'open'=>'19:00','close'=>'22:00'],
+                'tue' => ['closed'=>false,'open'=>'19:00','close'=>'22:00'],
+                'wed' => ['closed'=>false,'open'=>'19:00','close'=>'22:00'],
+                'thu' => ['closed'=>false,'open'=>'19:00','close'=>'22:00'],
+                'fri' => ['closed'=>false,'open'=>'19:00','close'=>'22:00'],
+                'sat' => ['closed'=>false,'open'=>'19:00','close'=>'22:00'],
+                'sun' => ['closed'=>true, 'open'=>'09:00','close'=>'13:00'],
+            ]),
+            'installed'   => '1',
+        ];
+        $ins = $pdo->prepare("INSERT OR IGNORE INTO settings (key, value) VALUES (?,?)");
+        foreach ($defaults as $k => $v) { $ins->execute([$k, $v]); }
+        
+        /* Create uploads directory */
+        if (!is_dir(UPLOAD_DIR)) { @mkdir(UPLOAD_DIR, 0775, true); }
+        @file_put_contents(UPLOAD_DIR . '/.htaccess', "Options -Indexes\n<FilesMatch \"\\.(php|phtml)$\">\n  Deny from all\n</FilesMatch>\n");
+        
+    } catch (Exception $e) {
+        json_out(['ok' => false, 'error' => 'Database initialization failed: ' . $e->getMessage()]);
     }
 }
-ensure_schema();
+ensure_db();
 
 session_start();
 

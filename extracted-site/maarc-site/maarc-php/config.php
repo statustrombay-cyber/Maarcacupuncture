@@ -26,9 +26,9 @@ $DB = [
 /* Folder where gallery photos are saved (created automatically). */
 define('UPLOAD_DIR', __DIR__ . '/uploads');
 
-/* Default admin login — CHANGE IT right after first login. */
+/* Default admin login — CHANGE THE PASSWORD IMMEDIATELY AFTER FIRST LOGIN */
 define('DEFAULT_ADMIN',    'admin');
-define('DEFAULT_PASSWORD', 'maarc2026');
+define('DEFAULT_PASSWORD', 'maarc@2026Admin#Secure');
 
 /* Clinic timezone for all open/closed & timestamps. */
 date_default_timezone_set('Asia/Kolkata');
