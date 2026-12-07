@@ -15,7 +15,7 @@ if (section && canvas) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, canvas.clientWidth / canvas.clientHeight, 0.1, 120);
-    const cameraStart = new THREE.Vector3(8.4, 7.1, 12.6);
+    const cameraStart = new THREE.Vector3(6.2, 6.3, 10.5);
     const cameraEnd = new THREE.Vector3(1.2, 12.4, 8.5);
     camera.position.copy(cameraStart);
 
@@ -194,7 +194,6 @@ if (section && canvas) {
 
     let progress = 0, targetProgress = 0, pointerX = 0, pointerY = 0, lastScroll = 0;
     const heading = document.querySelector('#templeHeading');
-    const caption = document.querySelector('#templeCaption');
     const progressBar = document.querySelector('#templeProgress');
     function getScrollProgress() {
       const rect = section.getBoundingClientRect();
@@ -203,11 +202,15 @@ if (section && canvas) {
       section.classList.toggle('is-later', targetProgress > .35);
       if (progressBar) progressBar.style.height = `${targetProgress * 100}%`;
       if (heading) heading.setAttribute('aria-hidden', targetProgress > .58 ? 'true' : 'false');
-      if (caption) caption.setAttribute('aria-hidden', targetProgress > .35 ? 'false' : 'true');
     }
     function resize() {
       const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.fov = camera.aspect < .82 ? 42 : 34;
+      const fit = THREE.MathUtils.clamp(camera.aspect / 1.02, .45, 1);
+      sanctuary.scale.set(fit, camera.aspect < .82 ? .78 : fit, fit);
+      sanctuary.position.x = camera.aspect > 1 ? 1.35 : 0;
+      camera.updateProjectionMatrix();
     }
     window.addEventListener('scroll', getScrollProgress, { passive: true });
     window.addEventListener('resize', resize);
