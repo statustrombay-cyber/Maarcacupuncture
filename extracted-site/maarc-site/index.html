@@ -35,6 +35,7 @@
 }
 </script>
 
+<link rel="preload" as="image" href="assets/images/montfort-inspired-mountains-ship.jpg">
 <link rel="stylesheet" href="assets/css/style.css?v=5">
 
 <style>
@@ -165,6 +166,33 @@ html{overflow-x:hidden}body{overflow-x:hidden}
     </div>
   </div>
   <div class="hero-scroll" aria-hidden="true">Scroll<span class="line"></span></div>
+</section>
+
+<!-- ===================== MUMBAI SCROLL JOURNEY ===================== -->
+<section class="scroll-story" id="mumbaiStory" aria-label="A journey from the mountains to Mumbai">
+  <div class="story-sticky">
+    <div class="story-mountain" aria-hidden="true"></div>
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-copy story-intro">
+      <span class="overline">A wider view of wellbeing</span>
+      <h2>From the quiet of the mountains<br>to the heart of <span>Mumbai.</span></h2>
+      <p>Rooted in traditional wisdom. Here for our community in Navi Mumbai.</p>
+      <span class="story-scroll-hint">Keep scrolling to find us <i></i></span>
+    </div>
+    <div class="story-globe" aria-hidden="true">
+      <div class="globe-sphere">
+        <div class="globe-grid globe-grid-a"></div><div class="globe-grid globe-grid-b"></div>
+        <svg class="globe-map" viewBox="0 0 420 420" role="presentation">
+          <path d="M116 113l22-12 15 7 11-13 21 5 8 14 17 1 9 17-7 14 9 13-4 18 14 7-2 19 14 14-3 13 13 12-7 20-13 6-5 22-15 19-8-19-5-24-14-18-10-19-14-13-12-20-17-5-5-17-19-8-2-18 11-11-7-17 13-15 1-13-11-12z" fill="currentColor"/>
+          <path d="M120 102l-19-14-22 5-9 19 13 11-3 16 17 9 13-12 11-2 6-14zM208 95l15-13 23 8 14 18-8 15-18-4-9-13-17 2zM234 194l15-8 12 8 7 17-14 8-13-10z" fill="currentColor"/>
+        </svg>
+        <span class="globe-pin"><i></i></span>
+      </div>
+      <div class="globe-label"><span>India · Maharashtra</span><strong>Mumbai</strong><small>MAARC · Navi Mumbai</small></div>
+    </div>
+    <div class="story-progress"><span id="storyProgressFill"></span></div>
+    <span class="story-stage" id="storyStage">01 / 03 &nbsp; · &nbsp; The journey</span>
+  </div>
 </section>
 
 <!-- ===================== STATS ===================== -->
@@ -1651,6 +1679,23 @@ html{overflow-x:hidden}body{overflow-x:hidden}
   if(!splash)return;
   window.setTimeout(function(){splash.classList.add('is-hidden');},1400);
   window.setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},2050);
+})();
+</script>
+<script>
+(function(){
+ var section=document.getElementById('mumbaiStory'); if(!section)return;
+ var sticky=section.querySelector('.story-sticky'), stage=document.getElementById('storyStage'), fill=document.getElementById('storyProgressFill');
+ var ticking=false;
+ function update(){
+   var r=section.getBoundingClientRect(), travel=section.offsetHeight-window.innerHeight;
+   var p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel)));
+   sticky.style.setProperty('--story-progress',p.toFixed(4));
+   if(fill) fill.style.height=(p*100)+'%';
+   if(stage){var n=p<.34?'01 / 03  ·  The journey':p<.68?'02 / 03  ·  A wider view':'03 / 03  ·  Mumbai, India';stage.textContent=n;}
+   ticking=false;
+ }
+ function onScroll(){if(!ticking){requestAnimationFrame(update);ticking=true;}}
+ window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); update();
 })();
 </script>
 </body>
