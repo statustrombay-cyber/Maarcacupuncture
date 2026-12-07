@@ -865,36 +865,57 @@ a.offer-card-link.shine::after{animation:condShine .45s var(--ease)}
 @media (prefers-reduced-motion: reduce){
   .testi-grid{scroll-behavior:auto}
 }
-/* Bright clinic palette refinements: warm white, soft stone and champagne gold. */
-:root {
-  --shadow: 0 18px 48px rgba(68, 55, 31, .10);
-}
-header,
-nav.main {
-  background: rgba(251, 250, 247, .97);
-}
-header.scrolled { box-shadow: 0 8px 30px rgba(68,55,31,.09); }
-.brand-name, nav.main a.nav-link { color: var(--ivory); }
-.burger span { background: var(--gold-3); }
-.hero { background: #f4f1e9; }
-.hero::before {
-  background: linear-gradient(90deg,rgba(251,250,247,.97) 0%,rgba(251,250,247,.88) 48%,rgba(251,250,247,.20) 100%);
-}
-.hero::after { background: linear-gradient(to top,#fbfaf7 0%,transparent 24%); }
-.hero .tagline, .hero .tagline .dao, .hero h1 .md { color: var(--gold-3); }
-.hero .lead { color: #38352d !important; opacity: 1 !important; }
-.hero .chip { color:#38352d; background:rgba(255,255,255,.82); backdrop-filter:blur(8px); }
+
+/* Bright ivory + champagne refresh, with deliberate contrast over photography. */
+:root { --shadow:0 18px 48px rgba(68,55,31,.10); }
+header, nav.main { background:rgba(251,250,247,.97); }
+header.scrolled { box-shadow:0 8px 30px rgba(68,55,31,.09); }
+.brand-name, nav.main a.nav-link { color:var(--ivory); }
+.burger span { background:var(--gold-3); }
+.hero { background:#f4f1e9; }
+.hero::before { background:linear-gradient(90deg,rgba(251,250,247,.97) 0%,rgba(251,250,247,.88) 48%,rgba(251,250,247,.2) 100%); }
+.hero::after { background:linear-gradient(to top,#fbfaf7 0%,transparent 24%); }
+.hero .tagline,.hero .tagline .dao,.hero h1 .md { color:var(--gold-3); }
+.hero .lead { color:#38352d !important; opacity:1 !important; }
+.hero .chip { color:#38352d; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); }
 .hero .chip b { color:var(--gold-3); }
 .roots { background-color:var(--ink-1); }
 .roots::before { background:linear-gradient(110deg,rgba(251,250,247,.96),rgba(251,250,247,.90)); }
-.roots .pillar, .roots-quote { background:rgba(255,255,255,.78); }
-.roots .pillar b, .roots-quote p, .care-panel h3 { color:var(--ivory); }
+.roots .pillar,.roots-quote { background:rgba(255,255,255,.82); }
+.roots .pillar b,.roots-quote p,.care-panel h3 { color:var(--ivory); }
 .care-panel { background:linear-gradient(145deg,#fffdf8,#f1ebdc); }
-.care-panel p, .care-list li { color:var(--ivory); }
+.care-panel p,.care-list li { color:var(--ivory); }
 .care-list b { color:var(--gold-3); }
 .field input,.field select,.field textarea { background:#fff !important; color:#29271f !important; }
-.field input::placeholder { color:rgba(41,39,31,.48) !important; }
+.field input::placeholder { color:rgba(41,39,31,.55) !important; }
 nav.main.open { background:rgba(251,250,247,.99); }
-@media (max-width:900px) {
-  nav.main { background:rgba(251,250,247,.99); }
+@media (max-width:900px) { nav.main { background:rgba(251,250,247,.99); } }
+/* Text sitting over image treatments stays light and readable regardless of photo. */
+.photo-cap,.offer-banner .cap h3,.offer-banner .cap p,.cond-hero .cap h3,.cond-hero .cap .no,.g-item figcaption,.lb-figure figcaption { color:#fff !important; text-shadow:0 1px 6px rgba(0,0,0,.72); }
+.offer-banner::after { background:linear-gradient(to top,rgba(15,13,10,.90),rgba(15,13,10,.08)); }
+.cond-hero::after { background:linear-gradient(to top,rgba(15,13,10,.88),rgba(15,13,10,.08) 62%); }
+.g-item figcaption { background:linear-gradient(to top,rgba(15,13,10,.94),rgba(15,13,10,0)); }
+.ci-card,.ci-advice,.form-card,.info-card { background:rgba(255,255,255,.94) !important; }
+.map-card { background:rgba(255,255,255,.94) !important; }
+@media (max-width:760px) {
+  .hero .container { padding-block:48px 72px; }
+  .hero-inner { max-width:100%; }
+  .hero .clinic-line { gap:10px; }
+  .hero-chips { max-width:100%; }
+  .hero .chip { max-width:100%; white-space:normal; }
+  .contact-grid,.roots-grid { grid-template-columns:1fr; }
+  .offer-grid { grid-template-columns:1fr; }
+  .cond-wrap { grid-template-columns:1fr; }
+  .cond-tabs { position:static; }
 }
+/* Minimal white MAARC opening splash. */
+.maarc-splash { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:#fff; color:#29271f; transition:opacity .55s ease,visibility .55s ease; }
+.maarc-splash.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+.splash-content { display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px; animation:splashRise .8s ease both; }
+.splash-content img { object-fit:contain; margin-bottom:16px; }
+.splash-name { font-family:var(--serif); font-size:clamp(2.5rem,8vw,4rem); font-weight:600; letter-spacing:.22em; line-height:1; }
+.splash-title { margin-top:12px; font-size:clamp(.78rem,2vw,.96rem); line-height:1.65; letter-spacing:.14em; text-transform:uppercase; }
+.splash-rule { width:76px; height:1px; background:var(--gold); margin:22px 0 12px; }
+.splash-city { color:var(--gold-3); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; }
+@keyframes splashRise { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+@media(prefers-reduced-motion:reduce){.maarc-splash{transition:none}.splash-content{animation:none}}

@@ -35,7 +35,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 
 <style>
 /* ---- cache-proof critical fixes ---- */
@@ -68,6 +68,15 @@ html{overflow-x:hidden}body{overflow-x:hidden}
 
 </head>
 <body>
+<div class="maarc-splash" id="maarcSplash" role="status" aria-label="Mumbai Alternative Acupuncture Research Centre">
+  <div class="splash-content">
+    <img src="assets/images/logo.svg" alt="" width="68" height="68">
+    <span class="splash-name">MAARC</span>
+    <span class="splash-title">Mumbai Alternative Acupuncture<br>Research Centre</span>
+    <span class="splash-rule" aria-hidden="true"></span>
+    <span class="splash-city">Navi Mumbai · India</span>
+  </div>
+</div>
 <!-- Ambient moxibustion smoke -->
 <div class="progress-bar" id="progressBar"></div>
 <div class="global-smoke" aria-hidden="true"><span class="puff p1"></span><span class="puff p2"></span><span class="puff p3"></span><span class="puff p4"></span><span class="puff p5"></span><span class="puff p6"></span></div>
@@ -1635,6 +1644,14 @@ html{overflow-x:hidden}body{overflow-x:hidden}
   })();
 })();
 
+</script>
+<script>
+(function(){
+  var splash=document.getElementById('maarcSplash');
+  if(!splash)return;
+  window.setTimeout(function(){splash.classList.add('is-hidden');},1400);
+  window.setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},2050);
+})();
 </script>
 </body>
 </html>
