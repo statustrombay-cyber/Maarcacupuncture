@@ -1,18 +1,19 @@
 
   :root{
-    --ink-0:#0d0b08;
-    --ink-1:#14100b;
-    --ink-2:#1c1610;
-    --ink-3:#241c13;
-    --ivory:#f6f1e7;
-    --ivory-2:#efe7d6;
-    --gold:#c9a24b;
-    --gold-2:#e6cf8f;
-    --gold-3:#a98435;
+    /* Calm, hygienic ivory with refined champagne-gold accents */
+    --ink-0:#fbfaf7;
+    --ink-1:#f4f1e9;
+    --ink-2:#ebe6da;
+    --ink-3:#dfd7c7;
+    --ivory:#29271f;
+    --ivory-2:#474237;
+    --gold:#b18b43;
+    --gold-2:#c9a85f;
+    --gold-3:#8c6b2e;
     --wa:#25D366;
     --wa-dark:#1eb45a;
-    --muted:rgba(246,241,231,.64);
-    --line:rgba(201,162,75,.22);
+    --muted:rgba(41,39,31,.72);
+    --line:rgba(177,139,67,.25);
     --serif:'Cormorant Garamond',Georgia,serif;
     --sans:'Jost',system-ui,sans-serif;
     --sc:'Noto Serif SC',serif;
@@ -863,4 +864,37 @@ a.offer-card-link.shine::after{animation:condShine .45s var(--ease)}
 }
 @media (prefers-reduced-motion: reduce){
   .testi-grid{scroll-behavior:auto}
+}
+/* Bright clinic palette refinements: warm white, soft stone and champagne gold. */
+:root {
+  --shadow: 0 18px 48px rgba(68, 55, 31, .10);
+}
+header,
+nav.main {
+  background: rgba(251, 250, 247, .97);
+}
+header.scrolled { box-shadow: 0 8px 30px rgba(68,55,31,.09); }
+.brand-name, nav.main a.nav-link { color: var(--ivory); }
+.burger span { background: var(--gold-3); }
+.hero { background: #f4f1e9; }
+.hero::before {
+  background: linear-gradient(90deg,rgba(251,250,247,.97) 0%,rgba(251,250,247,.88) 48%,rgba(251,250,247,.20) 100%);
+}
+.hero::after { background: linear-gradient(to top,#fbfaf7 0%,transparent 24%); }
+.hero .tagline, .hero .tagline .dao, .hero h1 .md { color: var(--gold-3); }
+.hero .lead { color: #38352d !important; opacity: 1 !important; }
+.hero .chip { color:#38352d; background:rgba(255,255,255,.82); backdrop-filter:blur(8px); }
+.hero .chip b { color:var(--gold-3); }
+.roots { background-color:var(--ink-1); }
+.roots::before { background:linear-gradient(110deg,rgba(251,250,247,.96),rgba(251,250,247,.90)); }
+.roots .pillar, .roots-quote { background:rgba(255,255,255,.78); }
+.roots .pillar b, .roots-quote p, .care-panel h3 { color:var(--ivory); }
+.care-panel { background:linear-gradient(145deg,#fffdf8,#f1ebdc); }
+.care-panel p, .care-list li { color:var(--ivory); }
+.care-list b { color:var(--gold-3); }
+.field input,.field select,.field textarea { background:#fff !important; color:#29271f !important; }
+.field input::placeholder { color:rgba(41,39,31,.48) !important; }
+nav.main.open { background:rgba(251,250,247,.99); }
+@media (max-width:900px) {
+  nav.main { background:rgba(251,250,247,.99); }
 }
