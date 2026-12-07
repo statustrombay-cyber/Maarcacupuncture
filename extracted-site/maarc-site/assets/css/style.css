@@ -921,36 +921,6 @@ nav.main.open { background:rgba(251,250,247,.99); }
 @media(prefers-reduced-motion:reduce){.maarc-splash{transition:none}.splash-content{animation:none}}
 
 
-/* Smooth, scroll-driven Three.js sanctuary: ivory paper, bronze, jade and timber. */
-.temple-journey { height:185vh; background:#eee9df; position:relative; }
-.temple-sticky { position:sticky; top:0; height:100svh; min-height:620px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 50% 65%,#d8d0bf 0%,#eee9df 47%,#faf8f2 100%); }
-.temple-canvas { position:absolute; z-index:0; inset:0; width:100%; height:100%; display:block; outline:0; }
-.temple-vignette { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(251,250,247,.94),rgba(251,250,247,.77) 32%,rgba(251,250,247,.08) 72%),linear-gradient(0deg,rgba(232,225,210,.42),transparent 40%); transition:opacity .4s; }
-.temple-heading { position:absolute; z-index:2; left:clamp(24px,8vw,120px); top:50%; transform:translateY(-50%); max-width:490px; transition:opacity .5s,transform .5s; }
-.temple-heading h2 { font-size:clamp(2.7rem,6vw,5.4rem); line-height:.98; margin:18px 0; color:#29271f; }
-.temple-heading h2 em { color:var(--gold-3); font-style:normal; }
-.temple-heading p { color:#5d584b; font-size:1.04rem; max-width:390px; }
-.temple-scroll-cue { margin-top:32px; display:flex; align-items:center; gap:14px; text-transform:uppercase; letter-spacing:.17em; font-size:.7rem; color:#76613b; }
-.temple-scroll-cue i { height:36px; width:1px; background:linear-gradient(var(--gold),transparent); animation:drop 2s infinite; }
-.temple-progress { position:absolute; z-index:3; left:clamp(24px,4vw,58px); top:50%; width:2px; height:108px; background:rgba(120,101,62,.24); }
-.temple-progress span { display:block; width:100%; height:0; background:var(--gold); transition:height .12s linear; }
-.temple-journey.is-later .temple-vignette { opacity:.34; }
-.temple-journey.is-later .temple-heading { opacity:0; transform:translateY(calc(-50% - 24px)); pointer-events:none; }
-@media(max-width:760px) {
- .temple-journey { height:150vh; }
- .temple-sticky { min-height:600px; }
- .temple-vignette { background:linear-gradient(90deg,rgba(251,250,247,.9),rgba(251,250,247,.65) 48%,rgba(251,250,247,.08)),linear-gradient(0deg,rgba(232,225,210,.35),transparent 45%); }
- .temple-heading { left:28px; right:24px; top:38%; }
- .temple-heading h2 { font-size:clamp(2.7rem,12vw,4.1rem); }
- .temple-progress { left:26px; top:auto; bottom:62px; height:92px; }
-}
-@media(prefers-reduced-motion:reduce) { .temple-heading { transition:none; } .temple-scroll-cue i { animation:none; } }
-
-/* Keep the handcrafted 3D model prominent instead of burying it under copy. */
-.temple-heading { max-width:430px; }
-.temple-vignette { background:linear-gradient(90deg,rgba(251,250,247,.82),rgba(251,250,247,.55) 26%,rgba(251,250,247,.04) 66%),linear-gradient(0deg,rgba(232,225,210,.24),transparent 34%); }
-.temple-journey.is-later .temple-vignette { opacity:.12; }
-.temple-journey.webgl-unavailable .temple-heading { opacity:0; }
 /* The five-element clock shares the warm clinic surfaces; only its accents carry color. */
 .qiclock { background:radial-gradient(ellipse at 50% 0%,#fffdf8 0%,#f5f1e8 54%,#f1ece2 100%); }
 .clock-live,.elem-legend span { background:rgba(255,255,255,.78); color:#353229; border-color:rgba(177,139,67,.24); }
@@ -962,20 +932,3 @@ nav.main.open { background:rgba(251,250,247,.99); }
 .ci-card .overline,.ci-card .ci-elem b,.ci-advice li,.ci-advice .ci-adv-head { color:#333127; }
 .ci-card .ci-organ,.ci-advice .ci-adv-head { color:var(--gold-3); }
 .offer-card,.h-item,.pillar,.message-card,.g-hint { background:#fffdf9; }
-@media(max-width:760px) {
- .temple-vignette { background:linear-gradient(180deg,rgba(251,250,247,.96) 0%,rgba(251,250,247,.82) 22%,rgba(251,250,247,.18) 44%,rgba(251,250,247,0) 62%); }
- .temple-heading { left:24px; right:24px; top:15%; max-width:340px; transform:none; }
- .temple-heading h2 { font-size:clamp(2rem,8.5vw,3rem); margin:10px 0; }
- .temple-heading p { max-width:300px; font-size:.9rem; }
- .temple-scroll-cue { margin-top:13px; }
- .temple-scroll-cue i { height:20px; }
- .temple-journey.is-later .temple-vignette { opacity:.06; }
-}
-.temple-fallback { display:none; position:absolute; z-index:0; width:min(72vw,820px); height:auto; right:2vw; top:50%; transform:translateY(-43%); filter:drop-shadow(0 20px 34px rgba(58,48,29,.13)); }
-.temple-journey.webgl-unavailable .temple-canvas { display:none; }
-.temple-journey.webgl-unavailable .temple-fallback { display:block; }
-.temple-journey { height:185vh; }
-@media(max-width:760px) {
- .temple-fallback { width:180vw; max-width:900px; max-height:78svh; right:50%; top:15%; transform:translateX(50%); }
- .temple-journey { height:150vh; }
-}
