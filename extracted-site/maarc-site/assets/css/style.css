@@ -932,3 +932,9 @@ nav.main.open { background:rgba(251,250,247,.99); }
 .ci-card .overline,.ci-card .ci-elem b,.ci-advice li,.ci-advice .ci-adv-head { color:#333127; }
 .ci-card .ci-organ,.ci-advice .ci-adv-head { color:var(--gold-3); }
 .offer-card,.h-item,.pillar,.message-card,.g-hint { background:#fffdf9; }
+
+/* Mobile navigation control sits quietly on the ivory header in both states. */
+@media(max-width:900px) {
+  .burger,.burger.open { background:rgba(251,250,247,.96) !important; border:1px solid rgba(177,139,67,.22); border-radius:50%; box-shadow:0 4px 16px rgba(52,43,25,.08); }
+  .burger span,.burger.open span { background:var(--gold-3); }
+}
