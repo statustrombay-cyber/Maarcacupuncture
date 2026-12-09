@@ -938,3 +938,57 @@ nav.main.open { background:rgba(251,250,247,.99); }
   .burger,.burger.open { background:rgba(251,250,247,.96) !important; border:1px solid rgba(177,139,67,.22); border-radius:50%; box-shadow:0 4px 16px rgba(52,43,25,.08); }
   .burger span,.burger.open span { background:var(--gold-3); }
 }
+
+/* Relaxed hero spacing keeps the scroll cue clear of every trust chip. */
+.hero .container { padding-block:clamp(64px,9vh,100px) clamp(130px,17vh,166px); }
+.hero-scroll { bottom:18px; gap:11px; }
+.hero-scroll .line { height:58px; width:2px; border-radius:2px; background:linear-gradient(180deg,var(--gold-3),rgba(177,139,67,.55) 65%,transparent); box-shadow:0 0 8px rgba(177,139,67,.16); }
+@media(max-width:760px) {
+  .hero .container { padding-block:44px 140px; }
+  .hero-scroll { bottom:12px; }
+  .hero-scroll .line { height:48px; }
+}
+
+/* Soft glass treatment for feature cards: light, calm and consistent. */
+.offer-card,.pillar,.h-item,.message-card,.ci-card,.ci-advice,.form-card,.info-card,.map-card,.g-hint {
+  background:rgba(255,253,248,.78) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.08);
+  backdrop-filter:blur(14px) saturate(1.08);
+  border-color:rgba(177,139,67,.24);
+  box-shadow:0 12px 36px rgba(69,57,34,.055);
+}
+.offer-card:hover { box-shadow:0 18px 42px rgba(69,57,34,.12); }
+
+/* Floating traditional blessings; deliberately kept clear of the hero copy. */
+.hero-qi { position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.qi-word { position:absolute; display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(138,105,49,.34); font-family:var(--sc); font-size:clamp(1.4rem,2.5vw,2.2rem); letter-spacing:.22em; text-shadow:0 2px 18px rgba(255,255,255,.72); animation:qiDrift 13s ease-in-out infinite; }
+.qi-word small { font:500 .49rem var(--sans); letter-spacing:.2em; text-transform:uppercase; color:rgba(115,91,52,.42); }
+.qi-wellbeing { right:9%; top:22%; animation-delay:-2s; }
+.qi-peace { right:21%; top:58%; animation-delay:-7s; }
+.qi-prosperity { right:5%; bottom:22%; animation-delay:-4s; }
+.qi-harmony { right:34%; top:16%; animation-delay:-10s; }
+.qi-vitality { right:31%; bottom:18%; animation-delay:-5s; }
+@keyframes qiDrift { 0%,100% { transform:translate3d(0,0,0) rotate(-3deg); opacity:.55; } 50% { transform:translate3d(0,-18px,0) rotate(3deg); opacity:1; } }
+@media(max-width:900px) {
+  .qi-harmony,.qi-vitality { display:none; }
+  .qi-wellbeing { right:7%; top:13%; }
+  .qi-peace { right:7%; top:66%; }
+  .qi-prosperity { right:6%; bottom:18%; }
+  .qi-word { font-size:1.3rem; opacity:.68; }
+  .qi-word small { display:none; }
+}
+
+/* Champagne buttons across booking, phone and WhatsApp actions. */
+.btn-gold { background:linear-gradient(135deg,#e6d5ad 0%,#c9a85f 54%,#a9843b 100%); color:#29271f; border:1px solid rgba(142,106,44,.28); box-shadow:0 7px 20px rgba(129,98,43,.13); }
+.btn-gold:hover { box-shadow:0 13px 30px rgba(129,98,43,.22); }
+.btn-ghost { border:1px solid rgba(140,107,46,.58); color:#50452f; background:rgba(255,253,248,.76); backdrop-filter:blur(10px); }
+.btn-ghost:hover { color:#29271f; background:rgba(230,213,173,.5); }
+.btn-wa { background:linear-gradient(135deg,#e6d5ad 0%,#c9a85f 54%,#a9843b 100%); color:#29271f; border:1px solid rgba(142,106,44,.28); font-weight:600; }
+.btn-wa:hover { box-shadow:0 13px 30px rgba(129,98,43,.22); }
+
+/* Plain-line mobile menu icon—no badge, pill or contrasting background. */
+@media(max-width:900px) {
+  .burger,.burger.open { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:10px; }
+  .burger span,.burger.open span { background:#80632f !important; width:25px; height:2px; }
+}
+.progress-bar { height:4px; box-shadow:0 1px 8px rgba(177,139,67,.2); }
